@@ -6,6 +6,9 @@ All notable changes to [dmn-moddle](https://github.com/bpmn-io/dmn-moddle) are d
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FEAT`: return `warnings` from `toXML` ([bpmn-io/moddle-xml#83](https://github.com/bpmn-io/moddle-xml/issues/83))
+* `DEPS`: update to `moddle-xml@13.0.0`
+
 ## 12.2.1
 
 * `DEPS`: update to `moddle-xml@12.3.1`
