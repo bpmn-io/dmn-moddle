@@ -441,4 +441,40 @@ describe('dmn-moddle - write', function() {
     });
 
   });
+
+
+  describe('warnings', function() {
+
+    it('should report none', async function() {
+
+      // given
+      const decision = moddle.create('dmn:Decision', { id: 'Decision_1' });
+
+      // when
+      const { warnings } = await write(decision);
+
+      // then
+      expect(warnings).to.be.empty;
+    });
+
+
+    it('should report attribute with unknown namespace prefix', async function() {
+
+      // given
+      const decision = moddle.create('dmn:Decision', { id: 'Decision_1' });
+
+      decision.$attrs[ 'foo:bar' ] = 'value';
+
+      // when
+      const { xml, warnings } = await write(decision);
+
+      // then
+      expect(xml).not.to.contain('value');
+
+      expect(warnings).to.have.length(1);
+      expect(warnings[0].message).to.eql('missing namespace information for <foo:bar=value>');
+      expect(warnings[0].element).to.equal(decision);
+    });
+
+  });
 });
