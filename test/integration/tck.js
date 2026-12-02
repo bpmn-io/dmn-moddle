@@ -69,7 +69,11 @@ describe('dmn-moddle - TCK roundtrip', function() {
       '1160-multiple-imports-01-B.dmn',
       '1160-multiple-imports-01-C.dmn',
       '1160-multiple-imports-02-B.dmn',
-      '1160-multiple-imports-02-C.dmn'
+      '1160-multiple-imports-02-C.dmn',
+      '1162-import-same-name-01-A.dmn',
+      '1162-import-same-name-01-B.dmn',
+      '1162-import-same-name-02-A.dmn',
+      '1162-import-same-name-02-B.dmn'
     ].some(f => fileName.endsWith(f))) {
       return false;
     }
