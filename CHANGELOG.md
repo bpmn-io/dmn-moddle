@@ -6,6 +6,12 @@ All notable changes to [dmn-moddle](https://github.com/bpmn-io/dmn-moddle) are d
 
 ___Note:__ Yet to be released changes appear here._
 
+* `CHORE`: require Node 24
+
+### Breaking Changes
+
+* Node 24 is required to use the library. Make sure to update.
+
 ## 12.3.0
 
 * `FEAT`: return `warnings` from `toXML` ([bpmn-io/moddle-xml#83](https://github.com/bpmn-io/moddle-xml/issues/83))
