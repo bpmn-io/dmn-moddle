@@ -1,8 +1,7 @@
 import { spawnSync as exec } from 'node:child_process';
 
-import { globSync as glob } from 'glob';
-
 import {
+  globSync as glob,
   readFileSync as readFile,
   existsSync as exists
 } from 'node:fs';
