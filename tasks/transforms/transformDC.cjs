@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 
 const {
+  findType,
   fixSequence,
   parseXML,
   removePrefixes,
@@ -41,6 +42,12 @@ module.exports = async function(results) {
   });
 
   model = removePrefixes(model, prefix);
+
+  // dc:rgb is an integer attribute in DC.xsd.
+  findType('Color', model).properties.forEach(channel => {
+    channel.type = 'Integer';
+    channel.isAttr = true;
+  });
 
   model = removeWhitespace(model);
 

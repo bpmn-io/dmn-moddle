@@ -26,18 +26,15 @@
       "properties": [
         {
           "name": "fillColor",
-          "type": "dc:Color",
-          "isAttr": true
+          "type": "FillColor"
         },
         {
           "name": "strokeColor",
-          "type": "dc:Color",
-          "isAttr": true
+          "type": "StrokeColor"
         },
         {
           "name": "fontColor",
-          "type": "dc:Color",
-          "isAttr": true
+          "type": "FontColor"
         },
         {
           "name": "fontSize",
@@ -100,13 +97,13 @@
         {
           "name": "localStyle",
           "type": "DMNStyle",
-          "isVirtual": true
+          "redefines": "di:DiagramElement#style"
         },
         {
           "name": "sharedStyle",
           "type": "DMNStyle",
-          "isVirtual": true,
           "isReference": true,
+          "isAttr": true,
           "redefines": "di:DiagramElement#sharedStyle"
         },
         {
@@ -132,14 +129,14 @@
         {
           "name": "sharedStyle",
           "type": "DMNStyle",
-          "isVirtual": true,
           "isReference": true,
+          "isAttr": true,
           "redefines": "di:DiagramElement#sharedStyle"
         },
         {
           "name": "localStyle",
           "type": "DMNStyle",
-          "isVirtual": true
+          "redefines": "di:DiagramElement#style"
         },
         {
           "name": "label",
@@ -217,6 +214,24 @@
           "isBody": true,
           "type": "String"
         }
+      ]
+    },
+    {
+      "name": "FillColor",
+      "superClass": [
+        "dc:Color"
+      ]
+    },
+    {
+      "name": "StrokeColor",
+      "superClass": [
+        "dc:Color"
+      ]
+    },
+    {
+      "name": "FontColor",
+      "superClass": [
+        "dc:Color"
       ]
     },
     {

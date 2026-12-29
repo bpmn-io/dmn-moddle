@@ -50,10 +50,29 @@ module.exports = async function(results) {
 
   removeProperty('DMNStyle#id', model);
 
-  // fix dmndi:DMNDiagram#sharedStyle and dmndi:DMNDiagramElement#sharedStyle
-  // by redefining di:DiagramElement#sharedStyle
-  findProperty('DMNDiagram#sharedStyle', model).redefines = 'di:DiagramElement#sharedStyle';
-  findProperty('DMNDiagramElement#sharedStyle', model).redefines = 'di:DiagramElement#sharedStyle';
+  // Local styles occupy the di:Style slot before bounds or waypoints.
+  // Shared styles are ID references to styles on DMNDI.
+  for (const type of [ 'DMNDiagram', 'DMNDiagramElement' ]) {
+    const localStyle = findProperty(`${ type }#localStyle`, model);
+    const sharedStyle = findProperty(`${ type }#sharedStyle`, model);
+
+    delete localStyle.isVirtual;
+    localStyle.redefines = 'di:DiagramElement#style';
+
+    delete sharedStyle.isVirtual;
+    sharedStyle.isAttr = true;
+    sharedStyle.redefines = 'di:DiagramElement#sharedStyle';
+  }
+
+  // The three color elements have distinct XML names but share dc:Color.
+  for (const name of [ 'fillColor', 'strokeColor', 'fontColor' ]) {
+    const color = findProperty(`DMNStyle#${ name }`, model);
+    const type = name[0].toUpperCase() + name.slice(1);
+
+    delete color.isAttr;
+    color.type = type;
+    model.types.push({ name: type, superClass: [ 'dc:Color' ] });
+  }
 
   // fix dmndi:DMNDiagram#dmnElementRef and dmndi:DMNDiagramElement#dmnElementRef type prefix
   findProperty('DMNDiagram#dmnElementRef', model).type = 'dmn:DMNElement';

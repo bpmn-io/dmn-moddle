@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="Definitions_1" name="DRD" namespace="http://camunda.org/schema/1.0/dmn">
+  <decision id="Decision_1" name="Decision 1" />
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="Decision_1" sharedStyle="SharedStyle_1">
+        <dmndi:DMNStyle fontSize="12.5">
+          <dmndi:FillColor red="255" green="128" blue="0" />
+          <dmndi:StrokeColor red="0" green="0" blue="0" />
+          <dmndi:FontColor red="64" green="64" blue="64" />
+        </dmndi:DMNStyle>
+        <dc:Bounds height="80" width="180" x="100" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+    <dmndi:DMNStyle id="SharedStyle_1" fontBold="true" />
+  </dmndi:DMNDI>
+</definitions>
