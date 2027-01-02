@@ -618,5 +618,7 @@ describe('dmn-moddle - read', function() {
       expect(decisionTable.input[0]).to.have.property('width', 150);
       expect(decisionTable.output[0]).to.have.property('width', 150);
     });
+
   });
+
 });
