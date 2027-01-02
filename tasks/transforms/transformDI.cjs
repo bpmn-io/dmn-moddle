@@ -49,9 +49,8 @@ module.exports = async function(results) {
     type: 'String'
   });
 
-  // add di:DiagramElement#id and di:DiagramElement#style
+  // add diagram element properties from DI.xsd
   // (cf. https://github.com/omg-dmn-taskforce/omg-dmn-spec/issues/9)
-  // sharedStyle is not added because it is already redefined in DMNDI
   const diagramElement = findType('di:DiagramElement', model);
 
   if (!diagramElement.properties) {
@@ -69,15 +68,11 @@ module.exports = async function(results) {
     type: 'String'
   }, {
     name: 'style',
-    isReference: true,
-    type: 'Style',
-    xml: {
-      serialize: 'property'
-    }
+    type: 'Style'
   }, {
     name: 'sharedStyle',
     isReference: true,
-    isVirtual: true,
+    isAttr: true,
     type: 'Style'
   });
 
