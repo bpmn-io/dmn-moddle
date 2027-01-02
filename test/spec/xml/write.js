@@ -477,4 +477,5 @@ describe('dmn-moddle - write', function() {
     });
 
   });
+
 });

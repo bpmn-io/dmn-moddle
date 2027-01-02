@@ -129,7 +129,9 @@ describe('dmn-moddle - TCK roundtrip', function() {
         await validateXML(xml, DMN_XSD);
       });
     }
+
   });
+
 });
 
 /**

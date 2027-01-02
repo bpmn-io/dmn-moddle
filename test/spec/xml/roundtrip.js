@@ -60,6 +60,7 @@ describe('dmn-moddle - roundtrip', function() {
     it('biodi', roundtrip('test/fixtures/dmn/biodi/biodi.dmn'));
 
   });
+
 });
 
 
