@@ -6,6 +6,12 @@ All notable changes to [dmn-moddle](https://github.com/bpmn-io/dmn-moddle) are d
 
 ___Note:__ Yet to be released changes appear here._
 
+## 12.4.0
+
+* `FIX`: improve read and write performance in various cases
+* `FIX`: preserve custom vendor extensions during roundtrip in various cases
+* `DEPS`: update to `moddle-xml@13.3.0`
+
 ## 12.3.0
 
 * `FEAT`: return `warnings` from `toXML` ([bpmn-io/moddle-xml#83](https://github.com/bpmn-io/moddle-xml/issues/83))
